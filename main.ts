@@ -24,7 +24,8 @@ function refuse(why: string): never {
 const image = readFileSync(new URL('./entry.png', import.meta.url));
 
 if (image.length > LIMIT) refuse(`${image.length} bytes exceeds ${LIMIT}`);
-if (image.length < 8 || !image.subarray(0, 8).equals(SIGNATURE)) refuse('no PNG signature');
+if (image.length < 4096) refuse(`${image.length} bytes is too small to be the drawn page`);
+if (!image.subarray(0, 8).equals(SIGNATURE)) refuse('no PNG signature');
 if (image.readUInt32BE(8) !== 13 || image.toString('latin1', 12, 16) !== 'IHDR') refuse('IHDR is not first');
 
 const width = image.readUInt32BE(16);
