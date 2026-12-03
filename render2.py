@@ -198,19 +198,15 @@ BRIEFS = [
     ('MOSCOW', 'WORLD', 'EUROPE', 'Russia holds a Japanese reporter, Yuki Imai, denying he was a journalist.'),
     ('LONDON', 'WAR', 'EUROPE', 'Police arrest two on suspicion of helping Iranian intelligence.'),
     ('BERN', 'CLIMATE', 'EUROPE', 'A shrinking glacier gives up a man\u2019s body after more than 70 years.'),
-    ('ROME', 'CULTURE', 'EUROPE', 'Netflix appeals an order to pay EUR 420,000 for mocking Michelangelo\u2019s David.'),
-    ('MANCHESTER', 'SPORT', 'EUROPE', 'Haaland\u2019s 100th home goal beats Leeds 2-0; Liverpool win 2-1.'),
     ('BISSAU', 'POLITICS', 'AFRICA', 'The junta postpones elections again; the African Union objects.'),
     ('YAOUNDE', 'WORLD', 'AFRICA', 'The UN migration agency ends help for US deportees after five flights.'),
     ('BUNIA', 'SCIENCE', 'AFRICA', 'The first vaccine for the Bundibugyo Ebola strain enters trials; 6,000 dead.'),
-    ('ABUJA', 'WORLD', 'AFRICA', 'The NUJ demands the release of two detained journalists.'),
     ('UNITED NATIONS', 'POLITICS', 'AFRICA', 'Liberia takes the Security Council chair; Boakai leads a debate.'),
     ('UNITED NATIONS', 'POLITICS', 'WORLD', 'Guterres calls the US attack on Iran a \u201cclear miscalculation\u201d.'),
     # column 3 - the Americas, Oceania and the world
     ('ASUNCION', 'POLITICS', 'LATIN AMERICA', 'Ex-first lady Leticia Ocampos and Santiago Pe\u00f1a are charged.'),
     ('MONTEVIDEO', 'ECONOMY', 'LATIN AMERICA', 'Mercosur meets as Brazil resists solo deals and talks to Canada alone.'),
     ('AUGUSTA', 'ECONOMY', 'N. AMERICA', 'Google plans a $17bn data-centre campus in Georgia.'),
-    ('NEW YORK', 'BUSINESS', 'N. AMERICA', 'Business Insider cuts a quarter of its staff, its second cut this year.'),
     ('DETROIT', 'WORLD', 'N. AMERICA', 'Ford recalls nearly 800,000 SUVs over carbon monoxide; two deaths are linked.'),
     ('WASHINGTON', 'WORLD', 'N. AMERICA', 'L3Harris refuses to hand over logs from the ground stop that cut 18,000 flights.'),
     ('LOS ANGELES', 'CLIMATE', 'N. AMERICA', 'A stalled storm drops 23cm of rain on Ventura County; one driver is missing.'),
@@ -219,7 +215,7 @@ BRIEFS = [
     ('SYDNEY', 'CLIMATE', 'OCEANIA', 'A heatwave greets Australia\u2019s first week of summer.'),
 ]
 
-BRIEF_COLS = [10, 11, 10]
+BRIEF_COLS = [9, 9, 9]
 BRIEF_HEAD = ['ASIA & THE MIDDLE EAST \u2014 %d', 'EUROPE & AFRICA \u2014 %d', 'THE AMERICAS, OCEANIA & THE WORLD \u2014 %d']
 assert sum(BRIEF_COLS) == len(BRIEFS), (sum(BRIEF_COLS), len(BRIEFS))
 
@@ -481,24 +477,24 @@ LY = TOP
 LW = 308
 for i, c in enumerate(LEADS):
     icon_name = ('drone', 'tanker', 'summit')[i]
-    ICONS[icon_name](c['x'], LY, 68)
-    tx = c['x'] + 78
-    tw_ = LW - 78
-    caps(c['place'], tx, LY + 4, 7.0, INK, SANS_B, 1.1)
-    pill(c['status'], tx, LY + 16, 6.6)
-    yy = LY + 30
-    for line in wrap(' '.join(c['head']), f(14.6, SERIF_B), tw_)[:2]:
-        d.text((tx, yy), line, font=f(14.6, SERIF_B), fill=INK)
-        yy += 17.0
-    body(c['dek'], tx, yy + 2, tw_, 8.4, 10.2, BODY, SANS, 4)
+    ICONS[icon_name](c['x'], LY, 110)
+    tx = c['x'] + 120
+    tw_ = LW - 120
+    caps(c['place'], tx, LY + 2, 7.2, INK, SANS_B, 1.1)
+    pill(c['status'], tx, LY + 14, 6.6)
+    yy = LY + 29
+    for line in wrap(' '.join(c['head']), f(13.4, SERIF_B), tw_)[:3]:
+        d.text((tx, yy), line, font=f(13.4, SERIF_B), fill=INK)
+        yy += 15.6
+    body(c['dek'], tx, yy + 1, tw_, 8.2, 9.9, BODY, SANS, 3)
 
 for i, c in enumerate(LEADS):
     x = c['x']
-    d.rectangle([x, LY + 74, x + 16, LY + 89], fill=INK)
-    d.text((x + 4.6, LY + 76.4), str(i + 1), font=f(9.2, SANS_B), fill=PAPER)
-    tag(c['tag'], x + 20, LY + 74, fill=CLASS_COLOR.get(c['cls'], INK), size=7.6)
+    d.rectangle([x, LY + 114, x + 16, LY + 129], fill=INK)
+    d.text((x + 4.6, LY + 116.4), str(i + 1), font=f(9.2, SANS_B), fill=PAPER)
+    tag(c['tag'], x + 20, LY + 114, fill=CLASS_COLOR.get(c['cls'], INK), size=7.6)
 
-CAP_Y = LY + 128
+CAP_Y = LY + 168
 for i, c in enumerate(LEADS):
     x = c['x']
     rule(x, CAP_Y - 5, x + LW - 8, color=HAIR)
@@ -536,7 +532,7 @@ rule(26, BY - 9, 998, width=2)
 caps('AND ALSO', 26, BY - 40, 7.8, color=RED, track=1.5)
 caps('%d MORE STORIES ACROSS %d REGIONS' % (len(BRIEFS), len([1 for _, n in CENSUS if n])), 798, BY - 40, 6.8)
 
-BSTEP = 25.6
+BSTEP = 24.8
 STARTS = [0, BRIEF_COLS[0], BRIEF_COLS[0] + BRIEF_COLS[1]]
 for col in range(3):
     hx = 26 + col * 324
@@ -563,7 +559,7 @@ for col in range(3):
     rule(ex, er, ex + 306, color=HAIR)
 
 # ------------------------------------------------------------- bottom band
-BB = BY + 11 * BSTEP + 6
+BB = BY + 9 * BSTEP + 6
 rule(26, BB, 998)
 caps('THESE ARE NOT 3 DECEMBER \u2014 CHECKED AND LEFT OUT', 26, BB + 5, 7.0, color=RED, track=1.2)
 for i, (what, when) in enumerate(DATE_CHECK):
